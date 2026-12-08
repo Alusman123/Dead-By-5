@@ -4,7 +4,7 @@ public class App {
     public static void main(String[] args) throws Exception {
 
 
-        String word = "Pizza";
+        String word = "pizza";
 
         Scanner scanner = new Scanner(System.in);
         ArrayList<Character> wordState = new ArrayList<>();
@@ -26,21 +26,34 @@ public class App {
                 "█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█");
 
 
-        System.out.print("Word: ");
+        while(wrongGuesses < 6) {
+            System.out.print("Word: ");
 
-        for(char c : wordState){
-            System.out.print(c + " ");
+            for (char c : wordState) {
+                System.out.print(c + " ");
+            }
+
+            System.out.println();
+
+            System.out.println("Guess a letter: ");
+            char guess = scanner.next().toLowerCase().charAt(0);
+
+            if (word.indexOf(guess) >= 0) {
+                System.out.print("Correct Guess!\n");
+            }
+
+            for (int i = 0; i < word.length(); i++) {
+                if (word.charAt(i) == guess) {
+                    wordState.set(i, guess);
+                } else {
+                    wrongGuesses++;
+                    System.out.println("WRONG GUESS!\n");
+                }
+            }
+
+
 
         }
-        System.out.println();
-
-        System.out.println("Guess a letter: ");
-        char guess = scanner.next().toLowerCase().charAt(0);
-
-        if(word.indexOf(guess) >= 0){
-            System.out.printf("Correct Guess!\n");
-        }
-
         System.out.println(getHangManArt(0));
 
 
