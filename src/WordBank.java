@@ -14,7 +14,7 @@ public class WordBank {
     is in the same location as the System
      */
     public WordBank() {
-        this("word.txt");
+        this("Dead-By-5/word.txt");
     }
 
     // Constructor 2: custom path

@@ -1,3 +1,3 @@
-public interface Displayable {
+interface Displayable {
     void display();
 }

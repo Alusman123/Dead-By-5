@@ -1,19 +1,19 @@
 public class Player {
 
-    // static final = a constant shared by the whole class and cannot be changed (maxed at 5 to avoid OP abusers)
+    // static final = a constant shared by the whole class
     public static final int MAX_LIVES = 5;
 
     // private = nobody outside this class can touch these directly
     private int lives;
     private int score;
 
-    // Constructor - runs once when we do "new Player()" or start another round 
+    // Constructor: runs once when we do "new Player()"
     public Player() {
         this.lives = MAX_LIVES;
         this.score = 0;
     }
 
-    // Getters - only way to read the private fields 
+    // Getters: the only way to READ the private fields
     public int getLives() {
         return lives;
     }
@@ -32,14 +32,14 @@ public class Player {
         }
     }
 
-    // Method overloading - same name, different parameters
+    // Method overloading: same name, different parameters
     public void gainLife() {
         gainLife(1);
     }
 
     public void gainLife(int amount) {
         if (amount > 0) {
-            lives = Math.min(lives + amount, MAX_LIVES); // to cap lives at 5 if lives = 6 > MAX_LIVES - caps it to 5 
+            lives = Math.min(lives + amount, MAX_LIVES); // caps live to 5
         }
     }
 
